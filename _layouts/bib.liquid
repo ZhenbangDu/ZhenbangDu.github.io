@@ -50,18 +50,13 @@
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
-    {% assign author_array_size = entry.author_array | size %}
-    {% if entry.collapse_authors %}
-      <details>
-        <summary>{{ entry.author_array.first.first }} {{ entry.author_array.first.last }} et al. ({{ author_array_size }} authors)</summary>
-    {% endif %}
     <div class="author">
+      {% assign author_array_size = entry.author_array | size %}
+
       {% assign author_array_limit = author_array_size %}
-      {% unless entry.collapse_authors %}
-        {% if site.max_author_limit and author_array_size > site.max_author_limit %}
-          {% assign author_array_limit = site.max_author_limit %}
-        {% endif %}
-      {% endunless %}
+      {% if site.max_author_limit and author_array_size > site.max_author_limit %}
+        {% assign author_array_limit = site.max_author_limit %}
+      {% endif %}
 
       {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
@@ -152,9 +147,6 @@
         </i>
       {% endif %}
     </div>
-    {% if entry.collapse_authors %}
-      </details>
-    {% endif %}
 
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
